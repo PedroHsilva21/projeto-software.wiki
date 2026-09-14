@@ -40,3 +40,4 @@ Storyboard escrito: <img width="1378" height="1600" alt="Storyboard zangari" src
 doTogether() – executa várias ações ao mesmo tempo
 
 3) https://github.com/PedroHsilva21/projeto-software/blob/main/Projeto1.a3p
+4) https://github.com/PedroHsilva21/projeto-software/commit/840b5b1602ed4c8d2f1223be185106ca17e2a2e2
