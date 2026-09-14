@@ -39,4 +39,4 @@ Storyboard escrito: <img width="1378" height="1600" alt="Storyboard zangari" src
 .move() / .moveTo() – movimentos do personagem ou da câmera
 doTogether() – executa várias ações ao mesmo tempo
 
-obs: os links vou mandar no txt
+3) https://github.com/PedroHsilva21/projeto-software/blob/main/Projeto1.a3p
