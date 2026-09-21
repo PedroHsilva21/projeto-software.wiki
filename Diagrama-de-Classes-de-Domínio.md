@@ -147,72 +147,7 @@ Justificativa:
 
 
 5. Diagrama de Classes UML 
-classDiagram
-  class Assinante {
-    +String celular
-    +String preferenciaAlimentar
-  }
-  class Endereco {
-    +String cep
-    +String rua
-    +String numero
-    +String complemento
-  }
-  class PlanoAssinatura {
-    +String nome
-    +int quantidadeRefeicoes
-    +String periodicidade
-    +float valor
-  }
-  class Assinatura {
-    +String protocolo
-    +String status
-  }
-  class Pedido {
-    +float valorTotal
-    +String status
-  }
-  class ItemPedido {
-    +int quantidade
-  }
-  class Refeicao {
-    +String nome
-    +String descricao
-  }
-  class PratoPrincipal { }
-  class Acompanhamento { }
-  class Sobremesa { }
-  
-  class Pagamento {
-    +Date data
-    +float valor
-    +String status
-  }
-  class CartaoCredito {
-    +String numero
-    +String titular
-    +String validade
-    +String cvv
-  }
-
-  %% Relacionamentos UML e Multiplicidades
-  Assinante "1" *-- "1..*" Endereco : cadastra >
-  Assinante "1" *-- "1..*" CartaoCredito : possui >
-  Assinante "1" -- "0..*" Assinatura : realiza >
-  
-  Assinatura "0..*" -- "1" PlanoAssinatura : baseada em >
-  Assinatura "1" *-- "1" Pedido : contem >
-  Assinatura "1" *-- "1..*" Pagamento : gera >
-  
-  Pagamento "0..*" -- "1" CartaoCredito : processado por >
-  
-  Pedido "1" *-- "1..*" ItemPedido : composto por >
-  ItemPedido "0..*" o-- "1" Refeicao : referente a >
-  
-  %% Herança
-  Refeicao <|-- PratoPrincipal
-  Refeicao <|-- Acompanhamento
-  Refeicao <|-- Sobremesa
+<img width="1613" height="1223" alt="diagrama_classes_dominio" src="https://github.com/user-attachments/assets/9a90bb68-6c21-42f0-81ce-f84423d64dcf" />
 
 
 
