@@ -148,72 +148,73 @@ Justificativa:
 
 5. Diagrama de Classes UML 
 classDiagram
-    class Assinante {
-        +celular
-        +preferenciaAlimentar
-    }
-    class Plano {
-        +descricao
-        +periodicidade
-        +quantidadeRefeicoes
-        +valor
-    }
-    class Assinatura {
-        +status
-        +numeroProtocolo
-        +dataInicio
-        +previsaoPrimeiraEntrega
-    }
-    class Endereco {
-        +rua
-        +numero
-        +complemento
-        +cidade
-        +cep
-    }
-    class Pedido {
-        +status
-        +dataCriacao
-    }
-    class ItemPedido {
-        +quantidade
-    }
-    class ItemCardapio {
-        +nome
-        +descricao
-    }
-    class PratoPrincipal
-    class Acompanhamento
-    class Sobremesa
-    class CardapioSemana {
-        +semana
-    }
-    class Pagamento {
-        +valor
-        +data
-        +status
-    }
-    class CartaoCredito {
-        +numero
-        +validade
-        +nomeTitular
-    }
-    class OperadoraCartaoCredito {
-        +nome
-    }
-    Assinante "1" -- "1..*" Assinatura : possui
-    Assinatura "0..*" -- "1" Plano : contrata
-    Assinatura "1" -- "1" Endereco : entrega em
-    Assinatura "1" -- "1..*" Pedido : gera
-    Pedido "1" *-- "1..*" ItemPedido : contem
-    ItemPedido "0..*" -- "1" ItemCardapio : refere-se a
-    ItemCardapio "0..*" -- "1" CardapioSemana : pertence a
-    PratoPrincipal --|> ItemCardapio
-    Acompanhamento --|> ItemCardapio
-    Sobremesa --|> ItemCardapio
-    Assinatura "1" -- "0..1" Pagamento : quitada por
-    Pagamento "1" -- "1" CartaoCredito : utiliza
-    Pagamento "0..*" -- "1" OperadoraCartaoCredito : autorizado por
+  class Assinante {
+    +String celular
+    +String preferenciaAlimentar
+  }
+  class Endereco {
+    +String cep
+    +String rua
+    +String numero
+    +String complemento
+  }
+  class PlanoAssinatura {
+    +String nome
+    +int quantidadeRefeicoes
+    +String periodicidade
+    +float valor
+  }
+  class Assinatura {
+    +String protocolo
+    +String status
+  }
+  class Pedido {
+    +float valorTotal
+    +String status
+  }
+  class ItemPedido {
+    +int quantidade
+  }
+  class Refeicao {
+    +String nome
+    +String descricao
+  }
+  class PratoPrincipal { }
+  class Acompanhamento { }
+  class Sobremesa { }
+  
+  class Pagamento {
+    +Date data
+    +float valor
+    +String status
+  }
+  class CartaoCredito {
+    +String numero
+    +String titular
+    +String validade
+    +String cvv
+  }
+
+  %% Relacionamentos UML e Multiplicidades
+  Assinante "1" *-- "1..*" Endereco : cadastra >
+  Assinante "1" *-- "1..*" CartaoCredito : possui >
+  Assinante "1" -- "0..*" Assinatura : realiza >
+  
+  Assinatura "0..*" -- "1" PlanoAssinatura : baseada em >
+  Assinatura "1" *-- "1" Pedido : contem >
+  Assinatura "1" *-- "1..*" Pagamento : gera >
+  
+  Pagamento "0..*" -- "1" CartaoCredito : processado por >
+  
+  Pedido "1" *-- "1..*" ItemPedido : composto por >
+  ItemPedido "0..*" o-- "1" Refeicao : referente a >
+  
+  %% Herança
+  Refeicao <|-- PratoPrincipal
+  Refeicao <|-- Acompanhamento
+  Refeicao <|-- Sobremesa
+
+
 
 
 
