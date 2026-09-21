@@ -147,8 +147,73 @@ Justificativa:
 
 
 5. Diagrama de Classes UML 
-<img width="1613" height="1223" alt="diagrama_classes_dominio" src="https://github.com/user-attachments/assets/9a90bb68-6c21-42f0-81ce-f84423d64dcf" />
-
+classDiagram
+    class Assinante {
+        +celular
+        +preferenciaAlimentar
+    }
+    class Plano {
+        +descricao
+        +periodicidade
+        +quantidadeRefeicoes
+        +valor
+    }
+    class Assinatura {
+        +status
+        +numeroProtocolo
+        +dataInicio
+        +previsaoPrimeiraEntrega
+    }
+    class Endereco {
+        +rua
+        +numero
+        +complemento
+        +cidade
+        +cep
+    }
+    class Pedido {
+        +status
+        +dataCriacao
+    }
+    class ItemPedido {
+        +quantidade
+    }
+    class ItemCardapio {
+        +nome
+        +descricao
+    }
+    class PratoPrincipal
+    class Acompanhamento
+    class Sobremesa
+    class CardapioSemana {
+        +semana
+    }
+    class Pagamento {
+        +valor
+        +data
+        +status
+    }
+    class CartaoCredito {
+        +numero
+        +validade
+        +nomeTitular
+    }
+    class OperadoraCartaoCredito {
+        +nome
+    }
+    Assinante "1" -- "1..*" Assinatura : possui
+    Assinatura "0..*" -- "1" Plano : contrata
+    Assinatura "1" -- "1" Endereco : entrega em
+    Assinatura "1" -- "1..*" Pedido : gera
+    Pedido "1" *-- "1..*" ItemPedido : contem
+    ItemPedido "0..*" -- "1" ItemCardapio : refere-se a
+    ItemCardapio "0..*" -- "1" CardapioSemana : pertence a
+    PratoPrincipal --|> ItemCardapio
+    Acompanhamento --|> ItemCardapio
+    Sobremesa --|> ItemCardapio
+    Assinatura "1" -- "0..1" Pagamento : quitada por
+    Pagamento "1" -- "1" CartaoCredito : utiliza
+    Pagamento "0..*" -- "1" OperadoraCartaoCredito : autorizado por
 
 
 
