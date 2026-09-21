@@ -147,6 +147,7 @@ Justificativa:
 
 
 5. Diagrama de Classes UML 
+```mermaid
 classDiagram
     class Assinante {
         +celular
@@ -214,6 +215,7 @@ classDiagram
     Assinatura "1" -- "0..1" Pagamento : quitada por
     Pagamento "1" -- "1" CartaoCredito : utiliza
     Pagamento "0..*" -- "1" OperadoraCartaoCredito : autorizado por
+```
 
 
 
